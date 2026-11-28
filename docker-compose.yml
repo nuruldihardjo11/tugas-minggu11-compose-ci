@@ -2,7 +2,7 @@ services:
   db:
     image: mariadb:11
     restart: unless-stopped
-    environment:
+environment:
       MARIADB_DATABASE: ${DB_NAME}
       MARIADB_USER: ${DB_USER}
       MARIADB_PASSWORD: ${DB_PASSWORD}
@@ -17,7 +17,7 @@ services:
       - db
     ports:
       - "8080:80"
-    environment:
+environment:
       WORDPRESS_DB_HOST: db:3306
       WORDPRESS_DB_NAME: ${DB_NAME}
       WORDPRESS_DB_USER: ${DB_USER}
